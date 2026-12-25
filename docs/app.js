@@ -220,7 +220,10 @@ function search() {
   const us = (performance.now() - started) * 1000;
   lastQuery = { text, answers };
   renderSuggestions(answers, text);
-  $("chosen").innerHTML = `<span class="num">${esc(COPY[lang].lastQuery(normalise(text).length, answers.length, us.toFixed(1)))}</span>`;
+  // A single query is often below the browser clock's resolution; "<1" is the
+  // honest way to say that rather than printing 0.0.
+  const shown = us < 1 ? "<1" : us.toFixed(1);
+  $("chosen").innerHTML = `<span class="num">${esc(COPY[lang].lastQuery(normalise(text).length, answers.length, shown))}</span>`;
 }
 
 $("query").addEventListener("input", search);
