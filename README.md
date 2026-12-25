@@ -12,7 +12,7 @@ everything under that node is the answer. The work follows the length of what yo
 typed, not the size of the catalogue. The same shape is behind a phone's contact
 search, an IDE's file jump, and the type-ahead in every address bar.
 
-Live page: *(added once the page is serving)*
+Live page: https://hamza44ahmed55.github.io/18-catalogue-autocomplete/
 
 ## What it does
 
