@@ -1,0 +1,24 @@
+run: 2026-12-25 03:25 UTC  (after the review pass)
+python: Python 3.10.12
+
+== python tests
+...............................................................................................................
+----------------------------------------------------------------------
+Ran 111 tests in 0.026s
+
+OK
+
+== node test
+browser engine: 22 checks passed
+
+== build and bench on a generated 2,000-product catalogue
+2000 products, 7050 nodes, deepest key 21 characters
+wrote /tmp/big.json
+products: 2000   prefix: 'سك' -> 'سك'
+  tree       59.7 us per query
+  scan     3611.8 us per query
+  the tree answered 60.5x faster
+products: 2000   prefix: 'سكر ن' -> 'سكر ن'
+  tree       10.5 us per query
+  scan     3558.7 us per query
+  the tree answered 337.9x faster
